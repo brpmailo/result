@@ -5,7 +5,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -13,65 +13,60 @@
 <style>
 
 body{
-margin:0;
-background:#eee;
-text-align:center;
+  margin:0;
+  background:#eee;
+  text-align:center;
 }
 
 .cert{
-position:relative;
-width:90%;
-max-width:1000px;
-margin:auto;
+  position:relative;
+  width:90%;
+  max-width:1000px;
+  margin:auto;
+  container-type:inline-size;   /* 🔥 cqw units ko lagi */
 }
 
 .cert img{
-width:100%;
+  width:100%;
+  display:block;                /* inline gap hatauna */
 }
-
 
 .name{
-position:absolute;
-top:38%;
-left:55%;
-transform:translateX(-50%);
-text-align:center;
-font-size:3vw;
-font-family:'Playfair Display',serif;
-font-weight:600;
-color:black;
-
-
-text-shadow:2px 2px 4px rgba(0,0,0,0.4);
-letter-spacing:2px;
+  position:absolute;
+  top:38%;
+  left:55%;
+  transform:translateX(-50%);
+  text-align:center;
+  font-size:3cqw;               /* vw → cqw */
+  font-family:'Playfair Display',serif;
+  font-weight:700;              /* 600 load gare pani 700 safe */
+  color:black;
+  text-shadow:2px 2px 4px rgba(0,0,0,0.4);
+  letter-spacing:2px;
 }
-
 
 .date{
-position:absolute;
-bottom:26%;
-left:60%;
-font-size:1.5vw;
-
-
-color:#3fa9ff;
-text-shadow:1px 1px 3px rgba(0,0,0,0.3);
+  position:absolute;
+  bottom:26%;
+  left:60%;
+  font-size:1.5cqw;             /* vw → cqw */
+  color:#3fa9ff;
+  text-shadow:1px 1px 3px rgba(0,0,0,0.3);
 }
 
-
 .downloadbtn{
-margin:20px;
-padding:12px 25px;
-font-size:18px;
-border:none;
-background:#2c7be5;
-color:white;
-border-radius:5px;
-cursor:pointer;
+  margin:20px;
+  padding:12px 25px;
+  font-size:18px;
+  border:none;
+  background:#2c7be5;
+  color:white;
+  border-radius:5px;
+  cursor:pointer;
 }
 
 .downloadbtn:hover{
-background:#1a5fd0;
+  background:#1a5fd0;
 }
 
 </style>
@@ -82,45 +77,57 @@ background:#1a5fd0;
 <button class="downloadbtn" onclick="downloadPDF()">Download Certificate</button>
 
 <div class="cert" id="certificate">
-
-<img src="c-e-r.png"> <!-- 🔥 YOUR JPG NAME -->
-
-<div class="name" id="name"></div>
-<div class="date" id="date"></div>
-
+  <img src="c-e-r.png" alt="certificate">
+  <div class="name" id="name"></div>
+  <div class="date" id="date"></div>
 </div>
 
 <script>
 
-
+/* ── Data ── */
 const name = localStorage.getItem("certName") || "Student Name";
-document.getElementById("name").innerText = name;
+document.getElementById("name").textContent = name;   /* innerText → textContent (safe) */
 
-
+/* ── Auto date ── */
 const today = new Date();
-const day = today.getDate();
-const month = today.toLocaleString('default',{month:'long'});
-const year = today.getFullYear();
+const day   = today.getDate();
+const month = today.toLocaleString('en-US',{ month:'long' });
+const year  = today.getFullYear();
+document.getElementById("date").textContent = `${day} ${month} ${year}`;
 
-document.getElementById("date").innerText =
-day + " " + month + " " + year;
+/* ── Download PDF ── */
+async function downloadPDF(){
 
+  /* font load hunu wait garne — natra PDF ma Playfair fallback hunxa */
+  if (document.fonts && document.fonts.ready) {
+    await document.fonts.ready;
+  }
 
-function downloadPDF(){
+  const cert   = document.querySelector("#certificate");
+  const canvas = await html2canvas(cert, {
+    scale: 2,                 /* crisp PDF */
+    useCORS: true,
+    backgroundColor: "#ffffff"
+  });
 
-html2canvas(document.querySelector("#certificate")).then(canvas => {
+  const imgData = canvas.toDataURL("image/png");
+  const { jsPDF } = window.jspdf;
 
-const imgData = canvas.toDataURL("image/png");
+  /* image ko aspect ratio anusar page size (stretch hudaina) */
+  const pdfWidth  = 297;                                     /* A4 landscape mm */
+  const pdfHeight = (canvas.height / canvas.width) * pdfWidth;
 
-const { jsPDF } = window.jspdf;
-const pdf = new jsPDF('landscape');
+  const pdf = new jsPDF({
+    orientation: pdfHeight > pdfWidth ? 'portrait' : 'landscape',
+    unit: 'mm',
+    format: [pdfWidth, pdfHeight]
+  });
 
-pdf.addImage(imgData,'PNG',10,10,270,150);
+  pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
 
-pdf.save(name+"_certificate.pdf");
-
-});
-
+  /* filename safe (name ma / ? : bhaye pani error hudaina) */
+  const safeName = name.replace(/[^\w\-]+/g, "_");
+  pdf.save(`${safeName}_certificate.pdf`);
 }
 
 </script>
