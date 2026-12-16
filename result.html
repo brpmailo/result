@@ -851,7 +851,7 @@
       { "name": "Smriti Majhi", "class": "8", "symbol": "N22", "subject": "सामाजिक अध्ययन तथा मानव मूल्य शिक्षा", "marks": 0 },
       { "name": "Solabh Khawas", "class": "8", "symbol": "N23", "subject": "सामाजिक अध्ययन तथा मानव मूल्य शिक्षा", "marks": 3.5 },
       { "name": "Sudip Karki", "class": "8", "symbol": "N24", "subject": "सामाजिक अध्ययन तथा मानव मूल्य शिक्षा", "marks": 3 },
-      { "name": "Upendra Shrestha", "class": "8", "symbol": "N25", "subject": "सामाजिक अध्ययन तथा मानव मूल्य शिक्षा", "marks": 18 },
+      { "name": "Upendra Shrestha", "class": "8", "symbol": "N25", "subject": "सामाजिक अध्ययन तथा मानव मूल्य शिक्षा", "marks": 0 },
 { "name": "Dipsan Khawas", "class": "8", "symbol": "N26", "subject": "सामाजिक अध्ययन तथा मानव मूल्य शिक्षा", "marks": 4 }
 
 				]
@@ -966,7 +966,7 @@
 <p><strong>Symbol No:</strong> ${student.symbol}</p>
 <p><strong>Subject:</strong> ${student.subject}</p>
 
-<p><strong>Grade:</strong> 
+<p><strong>Grade:</strong>
 <span class="grade-badge grade-${grade.replace('+','plus')}">${grade}</span>
 </p>
 
@@ -976,14 +976,12 @@
 
 <p><strong>Remarks:</strong> ${remarks}</p>
 
-
-
-${grade === "NG" 
+${grade === "NG"
 ? `<p style="color:black;">
 <strong>${student.name}</strong> 💪💪 तिम्रो निरन्तर प्रयास नै तिम्रा लागि सफलताको कसी हो,
 अझै मेहनतका साथ फेरी प्रयास गर्नु तिम्रो सबैभन्दा ठूलो उपलब्धि हो ।
 <span style="color:#4d0099;font-weight:bold;font-size:20px;"> -बिआरपी सर</span>
-</p>` 
+</p>`
 : ""}
 
 <br><br>
@@ -995,10 +993,6 @@ ${grade === "A+" ? `
   <br><br>
   <button onclick="openWhoAreYou()">Who are you?</button>
 ` : ""}
-
-
-`
-}
 `;
 
         marksBox.style.display = "none";
