@@ -976,29 +976,27 @@
 
 <p><strong>Remarks:</strong> ${remarks}</p>
 
+
+
 ${grade === "NG" 
 ? `<p style="color:black;">
 <strong>${student.name}</strong> 💪💪 तिम्रो निरन्तर प्रयास नै तिम्रा लागि सफलताको कसी हो,
 अझै मेहनतका साथ फेरी प्रयास गर्नु तिम्रो सबैभन्दा ठूलो उपलब्धि हो ।
 <span style="color:#4d0099;font-weight:bold;font-size:20px;"> -बिआरपी सर</span>
 </p>` 
-: `
-<button onclick="viewMarks()">
-📑 View Your Marks
-</button>
+: ""}
 
+<br><br>
+<button onclick="viewMarks()">📑 View Your Marks</button>
 
 ${grade === "A+" ? `
   <br><br>
-  <button onclick="generateCertificate()">
-    🏆 Get Achievement
-  </button>
-
+  <button onclick="generateCertificate()">🏆 Get Achievement</button>
   <br><br>
-  <button onclick="openWhoAreYou()">
-    Who are you?
-  </button>
+  <button onclick="openWhoAreYou()">Who are you?</button>
 ` : ""}
+
+
 `
 }
 `;
